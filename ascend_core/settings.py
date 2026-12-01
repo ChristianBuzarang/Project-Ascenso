@@ -136,6 +136,23 @@ UNFOLD = {
             "900": "#164e63",
         },
     },
+    "SIDEBAR": {
+        "show_search": True,
+        "show_all_applications": True,
+        "navigation": [
+            {
+                "title": "Clinical & Telemetry Oversight",
+                "separator": True,
+                "items": [
+                    {
+                        "title": "Biometric & SQL Oversight Hub",
+                        "icon": "query_stats",
+                        "link": "/admin/simulation/ascensionrecord/orm-queries/",
+                    },
+                ],
+            },
+        ],
+    },
 }
 
 
