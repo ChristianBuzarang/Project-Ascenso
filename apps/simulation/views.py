@@ -9,7 +9,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.decorators import login_required
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.models import User
-from django.db.models import Subquery
+from django.db.models import Subquery, OuterRef, Exists, Q
 from .ai_agent import AscendAgent
 from .models import AscensionRecord, FearScenario
 
@@ -115,38 +115,127 @@ def end_session_api(request):
     return JsonResponse({"status": "failed"}, status=400)
 
 
+def format_sql(raw_sql: str) -> str:
+    """Format raw Django ORM query SQL with indentation and highlighted keywords."""
+    formatted = str(raw_sql).strip()
+    keywords = [
+        "SELECT",
+        "FROM",
+        "INNER JOIN",
+        "LEFT OUTER JOIN",
+        "RIGHT OUTER JOIN",
+        "JOIN",
+        "WHERE",
+        "GROUP BY",
+        "HAVING",
+        "ORDER BY",
+        "LIMIT",
+        "OFFSET",
+    ]
+    for kw in keywords:
+        formatted = formatted.replace(f" {kw} ", f"\n{kw} ")
+        if formatted.startswith(f"{kw} "):
+            formatted = f"{kw}\n    " + formatted[len(kw) + 1 :]
+        else:
+            formatted = formatted.replace(f"\n{kw} ", f"\n{kw}\n    ")
+    formatted = formatted.replace(" IN (SELECT ", " IN (\n    SELECT\n        ")
+    formatted = formatted.replace(" ON (", "\n        ON (")
+    formatted = formatted.replace(" AND ", "\n      AND ")
+    formatted = formatted.replace(" OR ", "\n       OR ")
+    return formatted
+
+
 @staff_member_required
 def admin_orm_queries_view(request):
+    category = request.GET.get("category", "").strip()
     min_hr_raw = request.GET.get("min_hr", "").strip()
+    target_level = request.GET.get("target_level", "").strip()
+    search_query = request.GET.get("q", "").strip()
 
     # 1. SQL JOIN via Django ORM
-    join_queryset = AscensionRecord.objects.select_related("user", "scenario").order_by(
-        "-timestamp"
-    )
-    join_sql = str(join_queryset.query)
-
-    # 2. SQL SUBQUERY via Django ORM
-    inner_records = AscensionRecord.objects.exclude(user__isnull=True)
+    join_qs = AscensionRecord.objects.select_related("user", "scenario")
+    if category:
+        join_qs = join_qs.filter(scenario__category__iexact=category)
+    if target_level:
+        join_qs = join_qs.filter(target_level__iexact=target_level)
     if min_hr_raw:
         try:
             min_hr = float(min_hr_raw)
-            inner_records = inner_records.filter(peak_hr__gte=min_hr)
+            join_qs = join_qs.filter(peak_hr__gte=min_hr)
         except ValueError:
-            pass
+            min_hr = None
+    else:
+        min_hr = None
 
-    subquery_user_ids = inner_records.values("user_id")
-    subquery_queryset = User.objects.filter(
-        id__in=Subquery(subquery_user_ids)
-    ).order_by("username")
-    subquery_sql = str(subquery_queryset.query)
+    if search_query:
+        join_qs = join_qs.filter(
+            Q(user__username__icontains=search_query)
+            | Q(user__email__icontains=search_query)
+            | Q(scenario__name__icontains=search_query)
+        )
+
+    join_qs = join_qs.order_by("-timestamp")
+    join_sql = format_sql(str(join_qs.query))
+
+    # 2. SQL SUBQUERY via Django ORM
+    inner_records = AscensionRecord.objects.exclude(user__isnull=True)
+    if min_hr is not None:
+        inner_records = inner_records.filter(peak_hr__gte=min_hr)
+    if category:
+        inner_records = inner_records.filter(scenario__category__iexact=category)
+    if target_level:
+        inner_records = inner_records.filter(target_level__iexact=target_level)
+
+    subquery_user_ids = inner_records.values("user_id").distinct()
+
+    latest_session = AscensionRecord.objects.filter(
+        user=OuterRef("pk")
+    ).order_by("-timestamp")
+
+    subquery_users = (
+        User.objects.filter(id__in=Subquery(subquery_user_ids))
+        .annotate(
+            latest_peak_hr=Subquery(latest_session.values("peak_hr")[:1]),
+            latest_scenario=Subquery(latest_session.values("scenario__name")[:1]),
+            latest_session_time=Subquery(latest_session.values("timestamp")[:1]),
+        )
+        .order_by("username")
+    )
+
+    if search_query:
+        subquery_users = subquery_users.filter(
+            Q(username__icontains=search_query) | Q(email__icontains=search_query)
+        )
+
+    subquery_sql = format_sql(str(subquery_users.query))
+
+    categories = list(
+        FearScenario.objects.values_list("category", flat=True)
+        .distinct()
+        .order_by("category")
+    )
+    target_levels = list(
+        AscensionRecord.objects.values_list("target_level", flat=True)
+        .distinct()
+        .order_by("target_level")
+    )
 
     context = {
-        "title": "Django ORM JOIN & SUBQUERY Explorer",
-        "join_records": join_queryset,
+        "title": "ASCEND_OS | Biometric Oversight & Clinical Telemetry Hub",
+        "join_records": join_qs[:50],
+        "join_total_count": join_qs.count(),
         "join_sql": join_sql,
-        "subquery_users": subquery_queryset,
+        "subquery_users": subquery_users[:50],
+        "subquery_total_count": subquery_users.count(),
         "subquery_sql": subquery_sql,
+        "category": category,
+        "categories": categories,
+        "target_level": target_level,
+        "target_levels": target_levels,
         "min_hr": min_hr_raw,
-        "scenario_count": FearScenario.objects.count(),
+        "search_query": search_query,
+        "total_records_count": AscensionRecord.objects.count(),
+        "total_scenarios_count": FearScenario.objects.count(),
+        "critical_events_count": AscensionRecord.objects.filter(peak_hr__gte=100).count(),
     }
     return render(request, "admin_orm_queries.html", context)
