@@ -82,15 +82,15 @@
                 <div>
                     <!-- Top Status Badge -->
                     <div class="flex justify-between items-start mb-4">
-                        <span class="text-xs px-2.5 py-1 rounded font-mono-tech font-bold uppercase tracking-wider {% if prof.user.profile.is_doctor %}bg-blue-950 text-blue-300 border border-blue-500/40{% else %}bg-teal-950 text-teal-300 border border-teal-500/40{% endif %}">
+                        <span class="hud-pill text-xs px-2.5 py-1 rounded font-mono-tech font-bold uppercase tracking-wider {% if prof.user.profile.is_doctor %}bg-blue-950 text-blue-300 border border-blue-500/40{% else %}bg-teal-950 text-teal-300 border border-teal-500/40{% endif %}">
                             {{ prof.specialty|default:prof.user.profile.designation|default:"Specialist" }}
                         </span>
                         {% if prof.id in active_professional_ids %}
-                            <span class="text-xs px-2.5 py-1 rounded font-mono-tech font-bold text-green-400 bg-green-950/60 border border-green-500/40 flex items-center gap-1.5 animate-pulse">
+                            <span class="hud-pill text-xs px-2.5 py-1 rounded font-mono-tech font-bold text-green-400 bg-green-950/60 border border-green-500/40 flex items-center gap-1.5 animate-pulse">
                                 <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span> ACTIVE LINK
                             </span>
                         {% else %}
-                            <span class="text-xs px-2 py-0.5 rounded font-mono-tech text-slate-400 border border-slate-700">
+                            <span class="hud-pill text-xs px-2 py-0.5 rounded font-mono-tech text-slate-400 border border-slate-700">
                                 AVAILABLE
                             </span>
                         {% endif %}
@@ -100,7 +100,7 @@
                     <div class="flex items-center gap-4 mb-4">
                         <div class="w-14 h-14 rounded-full border-2 {% if prof.id in active_professional_ids %}border-cyan-400 shadow-[0_0_10px_cyan]{% else %}border-slate-700{% endif %} bg-slate-900 flex items-center justify-center overflow-hidden shrink-0">
                             {% if prof.user.profile.image %}
-                                <img src="{{ prof.user.profile.image.url }}" alt="{{ prof.user.username }}" class="w-full h-full object-fit-cover">
+                                <img src="{{ prof.user.profile.image.url }}" alt="{{ prof.user.username }}" class="w-full h-full object-cover">
                             {% else %}
                                 <span class="text-cyan-400 font-bold font-mono-tech text-xl">
                                     {% if prof.user.first_name %}{{ prof.user.first_name|make_list|first|upper }}{% else %}{{ prof.user.username|make_list|first|upper }}{% endif %}
@@ -136,31 +136,15 @@
                 <!-- Action Button -->
                 <div class="pt-4 border-t border-cyan-500/20 font-mono-tech">
                     {% if prof.id in active_professional_ids %}
-                        <!-- Active: Allow disconnect -->
-                        <div class="flex gap-2">
-                            <span class="flex-grow py-2 text-center text-xs font-bold text-cyan-400 bg-cyan-950/40 border border-cyan-500/40 rounded tracking-wider">
-                                CONNECTION ACTIVE
-                            </span>
-                            {% for link in existing_assignments %}
-                                {% if link.professional_id == prof.id and link.status == 'Active' %}
-                                <form method="POST" action="{% url 'user_profile:connect' %}" class="inline">
-                                    {% csrf_token %}
-                                    <input type="hidden" name="action" value="disconnect">
-                                    <input type="hidden" name="assignment_id" value="{{ link.id }}">
-                                    <button type="submit" class="px-3 py-2 text-xs font-bold text-red-400 hover:text-white hover:bg-red-900/60 border border-red-500/40 rounded transition-colors" title="Disconnect this link">
-                                        DISCONNECT
-                                    </button>
-                                </form>
-                                {% endif %}
-                            {% endfor %}
-                        </div>
+                        <span class="hud-pill-wide flex-grow py-2 text-center text-xs font-bold text-cyan-400 bg-cyan-950/40 border border-cyan-500/40 rounded tracking-wider">
+                            CONNECTION ACTIVE
+                        </span>
                     {% else %}
-                        <!-- Not connected: Form to Connect -->
                         <form method="POST" action="{% url 'user_profile:connect' %}">
                             {% csrf_token %}
                             <input type="hidden" name="action" value="connect">
                             <input type="hidden" name="professional_id" value="{{ prof.id }}">
-                            <button type="submit" class="hud-btn w-full py-2.5 text-sm font-bold tracking-widest">
+                            <button type="submit" class="hud-pill-wide hud-btn w-full py-2.5 text-sm font-bold tracking-widest">
                                 [ CONNECT ]
                             </button>
                         </form>
@@ -199,40 +183,40 @@
             <table class="w-full text-left font-mono-tech border-collapse">
                 <thead>
                     <tr class="border-b border-slate-700 text-cyan-400 text-xs tracking-[0.2em] uppercase">
-                        <th class="py-3 px-4">SPECIALIST</th>
-                        <th class="py-3 px-4">SPECIALTY</th>
-                        <th class="py-3 px-4">LICENSE #</th>
-                        <th class="py-3 px-4">ASSIGNED DATE</th>
-                        <th class="py-3 px-4">STATUS</th>
+                        <th class="py-3 px-4 text-left">SPECIALIST</th>
+                        <th class="py-3 px-4 text-left">SPECIALTY</th>
+                        <th class="py-3 px-4 text-left">LICENSE #</th>
+                        <th class="py-3 px-4 text-left">ASSIGNED DATE</th>
+                        <th class="py-3 px-4 text-center">STATUS</th>
                         <th class="py-3 px-4 text-right">ACTION</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-800 text-sm">
                     {% for item in existing_assignments %}
                     <tr class="hover:bg-cyan-950/20 transition-colors">
-                        <td class="py-4 px-4 font-bold text-white tracking-wide">
+                        <td class="py-4 px-4 text-left font-bold text-white tracking-wide">
                             {{ item.professional }}
                         </td>
-                        <td class="py-4 px-4 text-slate-300">
+                        <td class="py-4 px-4 text-left text-slate-300">
                             {{ item.professional.specialty|default:item.professional.user.profile.designation|default:"Specialist" }}
                         </td>
-                        <td class="py-4 px-4 text-slate-400">
+                        <td class="py-4 px-4 text-left text-slate-400">
                             {{ item.professional.license_number|default:"—" }}
                         </td>
-                        <td class="py-4 px-4 text-slate-400">
+                        <td class="py-4 px-4 text-left text-slate-400">
                             {{ item.assigned_date|date:"Y-m-d H:i" }}
                         </td>
-                        <td class="py-4 px-4">
+                        <td class="py-4 px-4 text-center">
                             {% if item.status == "Active" %}
-                                <span class="px-2.5 py-1 rounded text-xs font-bold bg-green-950 text-green-300 border border-green-500/50 shadow-[0_0_8px_rgba(74,222,128,0.3)]">
+                                <span class="hud-pill bg-green-950 text-green-300 border border-green-500/50 shadow-[0_0_8px_rgba(74,222,128,0.3)]">
                                     ACTIVE
                                 </span>
                             {% elif item.status == "Completed" %}
-                                <span class="px-2.5 py-1 rounded text-xs font-bold bg-blue-950 text-blue-300 border border-blue-500/50">
+                                <span class="hud-pill bg-blue-950 text-blue-300 border border-blue-500/50">
                                     COMPLETED
                                 </span>
                             {% else %}
-                                <span class="px-2.5 py-1 rounded text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700">
+                                <span class="hud-pill bg-slate-800 text-slate-400 border border-slate-700">
                                     {{ item.status|upper }}
                                 </span>
                             {% endif %}
@@ -243,7 +227,7 @@
                                     {% csrf_token %}
                                     <input type="hidden" name="action" value="disconnect">
                                     <input type="hidden" name="assignment_id" value="{{ item.id }}">
-                                    <button type="submit" class="px-3 py-1.5 text-xs font-bold text-red-400 hover:text-white hover:bg-red-900/60 border border-red-500/40 rounded transition-colors">
+                                    <button type="submit" class="hud-btn-sm hud-action-btn hud-action-btn-danger">
                                         DISCONNECT
                                     </button>
                                 </form>
@@ -252,7 +236,7 @@
                                     {% csrf_token %}
                                     <input type="hidden" name="action" value="reconnect">
                                     <input type="hidden" name="assignment_id" value="{{ item.id }}">
-                                    <button type="submit" class="px-3 py-1.5 text-xs font-bold text-cyan-400 hover:text-black hover:bg-cyan-400 border border-cyan-400 rounded transition-all shadow-[0_0_6px_rgba(0,240,255,0.4)]">
+                                    <button type="submit" class="hud-btn-sm hud-action-btn hud-action-btn-connect">
                                         RECONNECT
                                     </button>
                                 </form>
@@ -320,6 +304,90 @@
         pointer-events: none;
         color: #00f0ff;
         font-size: 12px;
+    }
+    .hud-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 14px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+    .hud-action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 16px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .hud-action-btn-danger {
+        color: #f87171;
+        background: rgba(127, 29, 29, 0.25);
+        border: 1px solid rgba(239, 68, 68, 0.55);
+    }
+    .hud-action-btn-danger:hover {
+        color: #ffffff;
+        background: rgba(153, 27, 27, 0.75);
+    }
+    .hud-action-btn-connect {
+        color: #00f0ff;
+        background: rgba(8, 51, 68, 0.45);
+        border: 1px solid #00f0ff;
+        box-shadow: 0 0 8px rgba(0, 240, 255, 0.25);
+    }
+    .hud-action-btn-connect:hover {
+        color: #020617;
+        background: #00f0ff;
+    }
+    .hud-pill {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        padding: 6px 16px !important;
+        border-radius: 4px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+        white-space: nowrap !important;
+    }
+    .hud-pill-wide {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        padding: 10px 20px !important;
+        border-radius: 6px !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.1em !important;
+        text-transform: uppercase !important;
+        white-space: nowrap !important;
+    }
+    .hud-btn-sm {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 7px 18px !important;
+        border-radius: 4px !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+        white-space: nowrap !important;
+        cursor: pointer !important;
     }
     .slide-in-toast {
         animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;

@@ -29,7 +29,7 @@
                         {% for link in assigned_professionals %}
                             <span class="text-white font-bold text-lg tracking-wider">
                                 {{ link.professional }}
-                                <span class="text-xs px-2.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-400/40 ml-1.5 uppercase font-normal">
+                                <span class="home-spec-badge text-xs px-2.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-400/40 ml-1.5 uppercase font-normal">
                                     {{ link.professional.specialty|default:"Clinical Specialist" }}
                                 </span>
                                 <span class="text-xs text-slate-400 ml-1">[{{ link.professional.license_number|default:"VERIFIED" }}]</span>
@@ -342,6 +342,18 @@
         pointer-events: none;
         font-size: 12px;
         transition: transform 0.2s ease;
+    }
+    .home-spec-badge {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 5px 14px !important;
+        border-radius: 4px !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+        white-space: nowrap !important;
     }
 </style>
 {% endblock %}
