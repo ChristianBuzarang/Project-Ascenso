@@ -1,7 +1,7 @@
 # Graph Report - Project_Ascend_Web  (2026-12-01)
 
 ## Corpus Check
-- 75 files · ~18,747 words
+- 75 files · ~18,679 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .css 4, (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `191e0ea0`
+- Built from commit: `9e3b0aad`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -38,21 +38,21 @@
 1. `Profile` - 18 edges
 2. `AscensionRecord` - 14 edges
 3. `AscensionRecordAdmin` - 14 edges
-4. `Communities (30 total, 20 thin omitted)` - 11 edges
-5. `Graph Report - Project_Ascend_Web  (2026-10-17)` - 11 edges
+4. `Graph Report - Project_Ascend_Web  (2026-10-17)` - 11 edges
+5. `Communities (30 total, 20 thin omitted)` - 11 edges
 6. `Professional` - 10 edges
-7. `Patient` - 9 edges
-8. `ProfessionalAssignment` - 9 edges
-9. `FearScenario` - 9 edges
+7. `FearScenario` - 9 edges
+8. `Patient` - 9 edges
+9. `ProfessionalAssignment` - 9 edges
 10. `AscendAgent` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Structural Verification (Graphify Reference)` --references--> `AscensionRecord`  [INFERRED]
   docs/decisions/template.md → apps/simulation/models.py
-- `God Nodes (most connected - your core abstractions)` --references--> `Profile`  [INFERRED]
-  docs/code-graph.md → apps/user_profile/models.py
 - `Structural Verification (Graphify Reference)` --references--> `AscensionRecord`  [INFERRED]
   docs/decisions/0001-ascension-simulation-coupling.md → apps/simulation/models.py
+- `God Nodes (most connected - your core abstractions)` --references--> `Profile`  [INFERRED]
+  docs/code-graph.md → apps/user_profile/models.py
 - `Considered Options` --references--> `chart_data_api()`  [INFERRED]
   docs/decisions/0001-ascension-simulation-coupling.md → apps/home/views.py
 - `God Nodes (most connected - your core abstractions)` --references--> `AscendAgent`  [INFERRED]
@@ -101,7 +101,7 @@ Nodes (5): devDependencies, tailwindcss, @tailwindcss/cli, tailwindcss, @tailwin
 
 ### Community 12 - "Project Ascenso"
 Cohesion: 0.20
-Nodes (9): Deployment considerations, Features, Getting started, Installation, Project Ascenso, Project layout, Requirements, Technology (+1 more)
+Nodes (9): Features, Getting started, Installation, Project Ascenso, Project layout, Prototype Website, Requirements, Technology (+1 more)
 
 ### Community 30 - "Communities (30 total, 20 thin omitted)"
 Cohesion: 0.18

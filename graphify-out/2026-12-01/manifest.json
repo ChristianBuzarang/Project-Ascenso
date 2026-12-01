@@ -240,9 +240,9 @@
     "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
   },
   "apps/user_profile/models.py": {
-    "mtime": 1795511305.378534,
-    "seen": 1795512891.3517942,
-    "ast_hash": "9627c89e01ea83d9ce221cac5ae4ec18",
+    "mtime": 1796087891.3461,
+    "seen": 1796093164.4286675,
+    "ast_hash": "0cdb5c5207ba5373854d69b689081c2a",
     "semantic_hash": ""
   },
   "apps/user_profile/tests.py": {
@@ -252,15 +252,15 @@
     "semantic_hash": "465b7e9f69bfd158c850cdfbc7306818"
   },
   "apps/user_profile/urls.py": {
-    "mtime": 1795509037.0247245,
-    "seen": 1795512891.3517962,
-    "ast_hash": "4acc168485859bd1c024a846913ecfe2",
+    "mtime": 1796087891.3841007,
+    "seen": 1796093164.4286702,
+    "ast_hash": "67417fc9c3067293e7d252773511fe1b",
     "semantic_hash": ""
   },
   "apps/user_profile/views.py": {
-    "mtime": 1795511463.7366998,
-    "seen": 1795512891.3517973,
-    "ast_hash": "4a353da3348d76115c9b5a5c36d6172f",
+    "mtime": 1796089158.5368686,
+    "seen": 1796093164.4286718,
+    "ast_hash": "c950dbe99c78a3b45eab7d2f85943493",
     "semantic_hash": ""
   },
   "apps/user_settings/__init__.py": {
@@ -330,9 +330,9 @@
     "semantic_hash": "2103da26fb61028741fa3d576fb798a3"
   },
   "ascend_core/settings.py": {
-    "mtime": 1795516156.3979273,
-    "seen": 1796087496.7498367,
-    "ast_hash": "53cf7922a328648a4831712d430d9f7d",
+    "mtime": 1796093012.265252,
+    "seen": 1796093164.4286892,
+    "ast_hash": "e7f7123bb11b30b1c2857864712b8306",
     "semantic_hash": ""
   },
   "ascend_core/urls.py": {
@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795476893.6461568,
-    "seen": 1795478877.3763378,
-    "ast_hash": "fdedec9588a73239263220357e96e3bb",
+    "mtime": 1796093051.9820008,
+    "seen": 1796093164.4286997,
+    "ast_hash": "9e77af959cd4e72fa6e9779bab2c9b48",
     "semantic_hash": ""
   },
   "templates/simulation/setup.html": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "docs/code-graph.md": {
-    "mtime": 1796087564.2233655,
-    "seen": 1796087564.2361934,
-    "ast_hash": "c644b3281af83d660adf962d878c67a8",
+    "mtime": 1796093164.4163864,
+    "seen": 1796093164.428701,
+    "ast_hash": "0b5bf453471976771cebada2ef5aaf60",
     "semantic_hash": ""
   },
   "docs/decisions/0001-ascension-simulation-coupling.md": {
@@ -498,15 +498,39 @@
     "semantic_hash": ""
   },
   "templates/user_profile/assignment.html": {
-    "mtime": 1795509236.8955636,
-    "seen": 1795512891.3518252,
-    "ast_hash": "325d1f599fe64c0ac6c64f9f7353c3a4",
+    "mtime": 1796091627.4036002,
+    "seen": 1796093164.4287212,
+    "ast_hash": "f6597ec620b9c02296ff3ea842fb3b92",
     "semantic_hash": ""
   },
   "templates/user_profile/connect.html": {
-    "mtime": 1796031172.0510588,
-    "seen": 1796087496.749864,
-    "ast_hash": "9a4f0357cc8a11126c8dfabb921f8341",
+    "mtime": 1796091627.3756003,
+    "seen": 1796093164.428724,
+    "ast_hash": "c96c44f432e3d56fe39e0241575103d1",
+    "semantic_hash": ""
+  },
+  "apps/user_profile/migrations/0005_care_space.py": {
+    "mtime": 1796089158.5168667,
+    "seen": 1796093164.4286618,
+    "ast_hash": "494dc20a134f14505bdf4504d45d499b",
+    "semantic_hash": ""
+  },
+  "render.yaml": {
+    "mtime": 1796093012.3372555,
+    "seen": 1796093164.4287066,
+    "ast_hash": "ac8c2c25cc0545d7fe17e9337b0b315f",
+    "semantic_hash": ""
+  },
+  "requirements.txt": {
+    "mtime": 1796093012.2892532,
+    "seen": 1796093164.428708,
+    "ast_hash": "37091bc72225c5677b77d4880dbe6d7b",
+    "semantic_hash": ""
+  },
+  "templates/user_profile/care_space.html": {
+    "mtime": 1796091868.8736868,
+    "seen": 1796093164.4287226,
+    "ast_hash": "8efa306afae40727639a831661127118",
     "semantic_hash": ""
   }
 }

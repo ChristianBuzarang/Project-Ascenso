@@ -420,9 +420,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796093051.9820008,
-    "seen": 1796093164.4286997,
-    "ast_hash": "9e77af959cd4e72fa6e9779bab2c9b48",
+    "mtime": 1796094506.8518925,
+    "seen": 1796094529.1049345,
+    "ast_hash": "af86b9d8b6774e4a93c9e8304114ca5d",
     "semantic_hash": ""
   },
   "templates/simulation/setup.html": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "docs/code-graph.md": {
-    "mtime": 1796093164.4163864,
-    "seen": 1796093164.428701,
-    "ast_hash": "0b5bf453471976771cebada2ef5aaf60",
+    "mtime": 1796094529.0926604,
+    "seen": 1796094529.1049354,
+    "ast_hash": "51bf4bfa35a447b8c34258908932f326",
     "semantic_hash": ""
   },
   "docs/decisions/0001-ascension-simulation-coupling.md": {
