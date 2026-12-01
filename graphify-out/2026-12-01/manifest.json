@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "docs/code-graph.md": {
-    "mtime": 1796087529.1828606,
-    "seen": 1796087529.1958337,
-    "ast_hash": "8f5f783fffab2394b88911dc5084983e",
+    "mtime": 1796087564.2233655,
+    "seen": 1796087564.2361934,
+    "ast_hash": "c644b3281af83d660adf962d878c67a8",
     "semantic_hash": ""
   },
   "docs/decisions/0001-ascension-simulation-coupling.md": {

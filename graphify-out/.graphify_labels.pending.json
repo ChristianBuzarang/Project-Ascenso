@@ -5,6 +5,7 @@
   "7": "django_db",
   "8": "[ADR-XXXX] Title: Short Sentence Describing the Decision",
   "9": "ModelAdmin",
+  "12": "Project Ascenso",
   "29": "ModelAdmin",
   "30": "Communities (30 total, 20 thin omitted)",
   "31": "ModelAdmin",
@@ -13,6 +14,5 @@
   "34": "simulation/admin.py",
   "35": "login_required",
   "36": "register",
-  "37": "login_required",
-  "38": "BiometricArousalThresholdFilter"
+  "37": "login_required"
 }
