@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="w-full max-w-6xl py-4 font-mono-tech">
+    <header class="hud-panel p-6 mb-6">
+        <p class="text-cyan-400 text-sm">CARE SPACE // ACTIVE CONNECTION</p>
+        <h1 class="text-3xl font-bold text-white mt-2">Conversation with {{ partner.get_full_name|default:partner.username }}</h1>
+        <p class="text-slate-400 mt-2">Messages and goals are shared with both participants.</p>
+        <p class="text-amber-300 mt-3">This messaging space is not monitored for emergencies. If you are in immediate danger, contact local emergency services.</p>
+    </header>
+    {% if messages %}{% for message in messages %}<p class="text-cyan-300 mb-4" role="status">{{ message }}</p>{% endfor %}{% endif %}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <section class="hud-panel p-6 lg:col-span-2">
+            <h2 class="text-xl text-cyan-400 mb-4">MESSAGES</h2>
+            <div class="space-y-4 max-h-96 overflow-y-auto mb-6" aria-label="Conversation">
+                {% for entry in messages_thread %}
+                <article class="bg-slate-900 p-4 border border-slate-700">
+                    <div class="text-sm text-cyan-300">{{ entry.sender.get_full_name|default:entry.sender.username }} · {{ entry.created_at|date:'M d, Y H:i' }}{% if entry.sender == user %} · {% if entry.read_at %}Read{% else %}Sent{% endif %}{% endif %}</div>
+                    <p class="text-white mt-2 whitespace-pre-wrap">{{ entry.body }}</p>
+                </article>
+                {% empty %}<p class="text-slate-400">No messages yet. Start the conversation below.</p>{% endfor %}
+            </div>
+            <form method="post">{% csrf_token %}<input type="hidden" name="action" value="send_message">
+                <label for="body" class="block text-slate-300 mb-2">Your message</label>
+                <textarea id="body" name="body" maxlength="4000" required rows="3" class="care-message-input w-full border border-cyan-700 p-3"></textarea>
+                <div class="care-send-row"><button class="hud-btn care-send-button" type="submit">Send message</button></div>
+            </form>
+        </section>
+        <aside class="space-y-6">
+            <section class="hud-panel p-6">
+                <h2 class="text-xl text-cyan-400 mb-4">LATEST SESSION</h2>
+                {% if latest_session %}<p class="text-white">{{ latest_session.scenario.name|default:'Unknown scenario' }}</p><p class="text-slate-400 mt-2">{{ latest_session.timestamp|date:'M d, Y H:i' }}</p><p class="text-slate-300 mt-2">Target: {{ latest_session.target_level }}</p><p class="text-slate-300">Peak / end heart rate: {{ latest_session.peak_hr|floatformat:0 }} / {{ latest_session.end_hr|floatformat:0 }} BPM</p>{% else %}<p class="text-slate-400">No sessions recorded yet.</p>{% endif %}
+            </section>
+            <section class="hud-panel p-6">
+                <h2 class="text-xl text-cyan-400 mb-4">SHARED GOALS</h2>
+                {% for goal in care_plan_goals %}<div class="border-b border-slate-700 py-3"><p class="text-white">{% if goal.is_completed %}✓ {% endif %}{{ goal.title }}</p><p class="text-slate-400 text-sm">{{ goal.description }}</p><form method="post" class="mt-2">{% csrf_token %}<input type="hidden" name="action" value="complete_goal"><input type="hidden" name="goal_id" value="{{ goal.id }}"><button class="text-cyan-300 text-sm" type="submit">{% if goal.is_completed %}Reopen goal{% else %}Mark complete{% endif %}</button></form></div>{% empty %}<p class="text-slate-400">No goals added yet.</p>{% endfor %}
+                {% if is_professional %}<form method="post" class="mt-4">{% csrf_token %}<input type="hidden" name="action" value="create_goal"><label for="title" class="block text-slate-300">New goal</label><input id="title" name="title" maxlength="200" required class="w-full bg-slate-950 text-white border border-cyan-700 p-2 mt-2"><label for="description" class="block text-slate-300 mt-2">Details (optional)</label><textarea id="description" name="description" maxlength="1000" class="w-full bg-slate-950 text-white border border-cyan-700 p-2 mt-2"></textarea><button type="submit" class="hud-btn px-4 py-2 mt-2">Add goal</button></form>{% endif %}
+            </section>
+        </aside>
+    </div>
+</div>
+<style>
+    .care-message-input { color: #000; background: #fff; padding: 12px; box-sizing: border-box; }
+    .care-send-row { display: flex; justify-content: flex-end; padding: 16px 8px 8px; }
+    .care-send-button { padding: 12px 24px; }
+</style>
+{% endblock %}

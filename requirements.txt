@@ -1,0 +1,12 @@
+Django>=5.2,<6.1
+django-unfold
+psycopg[binary]
+Pillow
+numpy
+pandas
+scikit-learn
+opencv-python-headless<5
+google-genai
+gTTS
+gunicorn
+whitenoise

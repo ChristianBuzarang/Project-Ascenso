@@ -129,3 +129,42 @@ class ProfessionalAssignment(models.Model):
 
     def __str__(self):
         return f"Dr. {self.professional.user.last_name} -> {self.patient.user.username}"
+
+
+class CareMessage(models.Model):
+    """A patient-visible message exchanged within one active care relationship."""
+
+    assignment = models.ForeignKey(
+        ProfessionalAssignment, on_delete=models.CASCADE, related_name="messages"
+    )
+    sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name="care_messages")
+    body = models.TextField(max_length=4000)
+    created_at = models.DateTimeField(auto_now_add=True)
+    read_at = models.DateTimeField(blank=True, null=True)
+
+    class Meta:
+        db_table = "care_message"
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return f"{self.sender.username} on assignment {self.assignment_id}"
+
+
+class CarePlanGoal(models.Model):
+    """A small shared, professional-created goal for a patient assignment."""
+
+    assignment = models.ForeignKey(
+        ProfessionalAssignment, on_delete=models.CASCADE, related_name="care_plan_goals"
+    )
+    title = models.CharField(max_length=200)
+    description = models.TextField(blank=True, max_length=1000)
+    is_completed = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    completed_at = models.DateTimeField(blank=True, null=True)
+
+    class Meta:
+        db_table = "care_plan_goal"
+        ordering = ["is_completed", "-created_at"]
+
+    def __str__(self):
+        return self.title

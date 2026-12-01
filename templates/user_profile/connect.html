@@ -223,6 +223,7 @@
                         </td>
                         <td class="py-4 px-4 text-right">
                             {% if item.status == "Active" %}
+                                <a href="{% url 'user_profile:care_space' item.id %}" class="care-space-link">OPEN CARE SPACE <span aria-hidden="true">→</span></a>
                                 <form method="POST" action="{% url 'user_profile:connect' %}" class="inline">
                                     {% csrf_token %}
                                     <input type="hidden" name="action" value="disconnect">
@@ -268,6 +269,8 @@
 </script>
 
 <style>
+    .care-space-link { display: inline-block; padding: 10px 16px; margin: 4px 8px 4px 0; border: 1px solid #22d3ee; border-radius: 4px; background: #075985; color: #fff; font-weight: 700; text-decoration: none; letter-spacing: .08em; }
+    .care-space-link:hover, .care-space-link:focus-visible { background: #0891b2; outline: 2px solid #a5f3fc; outline-offset: 2px; }
     .hud-connect-select {
         appearance: none;
         -webkit-appearance: none;

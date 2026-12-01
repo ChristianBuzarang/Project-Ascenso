@@ -15,6 +15,7 @@ env/
 
 # Secrets & API Keys
 .env
+staticfiles/
 
 # Generated AI Media (Optional: keeps the repo clean of old test files)
 *.mp3

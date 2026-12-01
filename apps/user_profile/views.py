@@ -1,7 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from .models import Profile, Patient, Professional, ProfessionalAssignment
+from django.utils import timezone
+from apps.simulation.models import AscensionRecord
+from .models import CareMessage, CarePlanGoal, Profile, Patient, Professional, ProfessionalAssignment
 
 
 
@@ -254,4 +256,65 @@ def assignment_view(request):
         "assigned_patients": assigned_patients,
     }
     return render(request, "user_profile/assignment.html", context)
+
+
+@login_required(login_url="login:login")
+def care_space_view(request, assignment_id):
+    """Shared care space, accessible only to the two users in an active assignment."""
+    assignment = get_object_or_404(
+        ProfessionalAssignment.objects.select_related(
+            "patient__user", "patient__user__profile", "professional__user", "professional__user__profile"
+        ),
+        id=assignment_id,
+        status="Active",
+    )
+    patient_user = assignment.patient.user
+    professional_user = assignment.professional.user
+
+    if request.user != patient_user and request.user != professional_user:
+        messages.error(request, "You do not have access to this care space.")
+        return redirect("home:home")
+
+    is_professional = request.user == professional_user
+    if request.method == "POST":
+        action = request.POST.get("action", "").strip()
+        if action == "send_message":
+            body = request.POST.get("body", "").strip()
+            if body and len(body) <= 4000:
+                CareMessage.objects.create(assignment=assignment, sender=request.user, body=body)
+                messages.success(request, "Message sent securely.")
+            else:
+                messages.error(request, "Write a message before sending it.")
+        elif action == "create_goal" and is_professional:
+            title = request.POST.get("title", "").strip()
+            description = request.POST.get("description", "").strip()
+            if title and len(title) <= 200 and len(description) <= 1000:
+                CarePlanGoal.objects.create(assignment=assignment, title=title, description=description)
+                messages.success(request, "Care-plan goal added.")
+            else:
+                messages.error(request, "A goal needs a title.")
+        elif action == "complete_goal":
+            goal = get_object_or_404(CarePlanGoal, id=request.POST.get("goal_id"), assignment=assignment)
+            goal.is_completed = not goal.is_completed
+            goal.completed_at = timezone.now() if goal.is_completed else None
+            goal.save(update_fields=["is_completed", "completed_at"])
+        return redirect("user_profile:care_space", assignment_id=assignment.id)
+
+    # Mark only messages received by the current user as read; sent messages remain untouched.
+    CareMessage.objects.filter(assignment=assignment, read_at__isnull=True).exclude(sender=request.user).update(read_at=timezone.now())
+    latest_session = (
+        AscensionRecord.objects.filter(user=patient_user)
+        .select_related("scenario")
+        .order_by("-timestamp")
+        .first()
+    )
+    context = {
+        "assignment": assignment,
+        "partner": patient_user if is_professional else professional_user,
+        "is_professional": is_professional,
+        "messages_thread": assignment.messages.select_related("sender", "sender__profile"),
+        "care_plan_goals": assignment.care_plan_goals.all(),
+        "latest_session": latest_session,
+    }
+    return render(request, "user_profile/care_space.html", context)
 
