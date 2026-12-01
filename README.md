@@ -70,6 +70,5 @@ Only the two participants can access an active assignment's Care Space. Deactiva
 - `apps/home/`, `apps/login/`, `apps/register/`, and `apps/user_settings/` — dashboard, authentication, registration, and settings.
 - `templates/` and `static/` — Django templates and frontend assets.
 
-## Deployment considerations
-
-The project includes a `render.yaml` for a Render web service. Configure the database environment variables and set `FearKey` in Render if needed. The configuration does not automatically run migrations: review the existing database and migration history before applying them. Rotate any credentials previously exposed in repository history. Review access control, data protection, and deployment settings before using real patient information. The existing dynamically added user role field also needs a migration strategy for fresh databases. Render's free filesystem is temporary, so profile uploads and generated audio need a persistent storage solution before they can be relied upon.
+## Prototype Website
+https://project-ascenso.onrender.com/login/
