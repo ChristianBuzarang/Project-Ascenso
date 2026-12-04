@@ -1,17 +1,17 @@
-# Graph Report - Project_Ascend_Web  (2026-12-01)
+# Graph Report - Project_Ascend_Web  (2026-12-04)
 
 ## Corpus Check
-- 75 files · ~18,679 words
+- 75 files · ~18,706 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: .css 4, (none) 2)
 
 ## Summary
-- 356 nodes · 500 edges · 38 communities (13 shown, 25 thin omitted)
+- 357 nodes · 501 edges · 36 communities (11 shown, 25 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 46 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9e3b0aad`
+- Built from commit: `830191ce`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,7 +19,6 @@
 - AscensionRecord
 - user_profile/admin.py
 - django_contrib
-- register/views.py
 - register/views.py
 - os
 - Base HTML Template
@@ -32,7 +31,6 @@
 - setup
 - Communities (30 total, 20 thin omitted)
 - ModelAdmin
-- simulation/admin.py
 
 ## God Nodes (most connected - your core abstractions)
 1. `Profile` - 18 edges
@@ -48,24 +46,24 @@
 
 ## Surprising Connections (you probably didn't know these)
 - `Structural Verification (Graphify Reference)` --references--> `AscensionRecord`  [INFERRED]
-  docs/decisions/template.md → apps/simulation/models.py
-- `Structural Verification (Graphify Reference)` --references--> `AscensionRecord`  [INFERRED]
   docs/decisions/0001-ascension-simulation-coupling.md → apps/simulation/models.py
-- `God Nodes (most connected - your core abstractions)` --references--> `Profile`  [INFERRED]
-  docs/code-graph.md → apps/user_profile/models.py
+- `Structural Verification (Graphify Reference)` --references--> `AscensionRecord`  [INFERRED]
+  docs/decisions/template.md → apps/simulation/models.py
 - `Considered Options` --references--> `chart_data_api()`  [INFERRED]
   docs/decisions/0001-ascension-simulation-coupling.md → apps/home/views.py
-- `God Nodes (most connected - your core abstractions)` --references--> `AscendAgent`  [INFERRED]
-  docs/code-graph.md → apps/simulation/ai_agent.py
+- `God Nodes (most connected - your core abstractions)` --references--> `Profile`  [INFERRED]
+  docs/code-graph.md → apps/user_profile/models.py
+- `Decision Outcome` --references--> `chart_data_api()`  [INFERRED]
+  docs/decisions/0001-ascension-simulation-coupling.md → apps/home/views.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (38 total, 25 thin omitted)
+## Communities (36 total, 25 thin omitted)
 
 ### Community 0 - "AscensionRecord"
-Cohesion: 0.05
-Nodes (29): chart_data_api(), home_view(), AscendAgent, AscensionRecord, Meta, FearScenario, Meta, admin_orm_queries_view() (+21 more)
+Cohesion: 0.07
+Nodes (17): chart_data_api(), home_view(), AscendAgent, AscensionRecord, Meta, FearScenario, Meta, UserDevice (+9 more)
 
 ### Community 1 - "user_profile/admin.py"
 Cohesion: 0.08
@@ -76,12 +74,8 @@ Cohesion: 0.11
 Nodes (6): HomeConfig, LoginConfig, RegisterConfig, SimulationConfig, UserProfileConfig, UserSettingsConfig
 
 ### Community 3 - "register/views.py"
-Cohesion: 0.07
-Nodes (7): ExtendedRegistrationForm, Meta, register_view(), UserSettingsAdmin, UserSettings, Meta, settings_view()
-
-### Community 4 - "register/views.py"
-Cohesion: 0.17
-Nodes (9): EmailAuthenticationForm, login_view(), logout_view(), Architectural Decisions (ADRs), Architecture Report, Django, Project Ascend Documentation, System Architecture (+1 more)
+Cohesion: 0.05
+Nodes (16): EmailAuthenticationForm, login_view(), logout_view(), ExtendedRegistrationForm, Meta, register_view(), UserSettingsAdmin, UserSettings (+8 more)
 
 ### Community 6 - "Base HTML Template"
 Cohesion: 0.15
@@ -104,35 +98,31 @@ Cohesion: 0.20
 Nodes (9): Features, Getting started, Installation, Project Ascenso, Project layout, Prototype Website, Requirements, Technology (+1 more)
 
 ### Community 30 - "Communities (30 total, 20 thin omitted)"
-Cohesion: 0.18
-Nodes (11): Communities (30 total, 20 thin omitted), Community 11 - "package.json", Community 1 - "user_profile/admin.py", Community 29 - "Graph Report - Project_Ascend_Web  (2026-10-16)", Community 2 - "django_contrib", Community 3 - "django_contrib", Community 4 - "AscensionRecord", Community 6 - "Base HTML Template" (+3 more)
+Cohesion: 0.07
+Nodes (25): Communities (30 total, 20 thin omitted), Community 11 - "package.json", Community 1 - "user_profile/admin.py", Community 29 - "Graph Report - Project_Ascend_Web  (2026-10-16)", Community 2 - "django_contrib", Community 3 - "django_contrib", Community 4 - "AscensionRecord", Community 6 - "Base HTML Template" (+17 more)
 
 ### Community 31 - "ModelAdmin"
-Cohesion: 0.06
-Nodes (10): AscensionRecordAdmin, FearScenarioAdmin, UserDeviceAdmin, BiometricArousalThresholdFilter, PatientAdmin, ProfessionalAdmin, ProfessionalAssignmentAdmin, ProfileAdmin (+2 more)
-
-### Community 34 - "simulation/admin.py"
-Cohesion: 0.13
-Nodes (5): BiometricStressRangeFilter, format_sql(), ScenarioEngagementFilter, UserDevice, Meta
+Cohesion: 0.05
+Nodes (13): AscensionRecordAdmin, BiometricStressRangeFilter, FearScenarioAdmin, format_sql(), ScenarioEngagementFilter, UserDeviceAdmin, BiometricArousalThresholdFilter, PatientAdmin (+5 more)
 
 ## Knowledge Gaps
 - **16 isolated node(s):** `tailwindcss`, `@tailwindcss/cli`, `Home`, `Chart Data`, `setup` (+11 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 188 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 189 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **25 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `AscensionRecord` connect `AscensionRecord` to `[ADR-XXXX] Title: Short Sentence Describing the Decision`, `user_profile/admin.py`, `simulation/admin.py`, `ModelAdmin`?**
+- **Why does `AscensionRecord` connect `AscensionRecord` to `[ADR-XXXX] Title: Short Sentence Describing the Decision`, `user_profile/admin.py`, `Communities (30 total, 20 thin omitted)`, `ModelAdmin`?**
   _High betweenness centrality (0.118) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `Profile` (e.g. with `assignment_view()` and `connect_view()`) actually correct?**
   _`Profile` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `tailwindcss`, `@tailwindcss/cli`, `Home` to the rest of the system?**
   _16 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `AscensionRecord` be split into smaller, more focused modules?**
-  _Cohesion score 0.053185271770894216 - nodes in this community are weakly interconnected._
-- **Why does `Graph Report - Project_Ascend_Web  (2026-10-17)` connect `AscensionRecord` to `Communities (30 total, 20 thin omitted)`?**
-  _High betweenness centrality (0.077) - this node is a cross-community bridge._
+  _Cohesion score 0.07030527289546716 - nodes in this community are weakly interconnected._
+- **Why does `Graph Report - Project_Ascend_Web  (2026-10-17)` connect `Communities (30 total, 20 thin omitted)` to `AscensionRecord`?**
+  _High betweenness centrality (0.076) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `AscensionRecord` (e.g. with `God Nodes (most connected - your core abstractions)` and `Suggested Questions`) actually correct?**
   _`AscensionRecord` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **Should `user_profile/admin.py` be split into smaller, more focused modules?**

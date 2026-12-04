@@ -330,9 +330,9 @@
     "semantic_hash": "2103da26fb61028741fa3d576fb798a3"
   },
   "ascend_core/settings.py": {
-    "mtime": 1796093012.265252,
-    "seen": 1796093164.4286892,
-    "ast_hash": "e7f7123bb11b30b1c2857864712b8306",
+    "mtime": 1796343158.4035845,
+    "seen": 1796344434.8316321,
+    "ast_hash": "a05186741fc01b9c66abd22bd38f08e1",
     "semantic_hash": ""
   },
   "ascend_core/urls.py": {
@@ -438,9 +438,9 @@
     "semantic_hash": ""
   },
   "docs/code-graph.md": {
-    "mtime": 1796094529.0926604,
-    "seen": 1796094529.1049354,
-    "ast_hash": "51bf4bfa35a447b8c34258908932f326",
+    "mtime": 1796344434.7632258,
+    "seen": 1796344434.8316746,
+    "ast_hash": "c89fd0dc9d8d44a9e812fe12a8e5ac7c",
     "semantic_hash": ""
   },
   "docs/decisions/0001-ascension-simulation-coupling.md": {
